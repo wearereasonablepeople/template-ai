@@ -3,7 +3,7 @@
  */
 export abstract class DependencyServiceContract {
     /**
-     * Retrieve a serializable tool descriptor that can be registered with the agent runtime.
+     * Create dependency.
      */
     abstract create(): any;
 }

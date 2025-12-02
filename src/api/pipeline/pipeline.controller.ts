@@ -1,9 +1,10 @@
 import { CreatePipelineRequestDto } from '@api/pipeline/dto/create-pipeline-request.dto';
+import { PipelineSessionService } from '@infrastructure/services/pipeline/pipeline-session.service';
+import { PipelineService } from '@infrastructure/services/pipeline/pipeline.service';
 import { OpenaiService } from '@infrastructure/services/integrations/openai.service';
 import { Body, Controller, Post } from '@nestjs/common';
 import { app } from '@warp-org/container';
-import { PipelineService } from '@infrastructure/services/pipeline/pipeline.service';
-import { PipelineSessionService } from '@infrastructure/services/pipeline/pipeline-session.service';
+import { randomUUID } from 'node:crypto';
 
 /**
  * Pipeline controller.
@@ -33,9 +34,11 @@ export class PipelineController {
          */
         return app(PipelineService).push(() => {
             /**
-             * Bind the integration request to a request session id.
+             * Bind the integration request to a request session id in the pipeline.
+             *
+             * If no session id is provided, we generate a new one.
              */
-            return app(PipelineSessionService).isolate(body.sessionId, () => this.integration.request(body.content));
+            return app(PipelineSessionService).isolate(body.sessionId ?? randomUUID(), () => this.integration.request(body.content));
         });
     }
 }

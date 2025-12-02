@@ -1,4 +1,6 @@
-import { IsString } from 'class-validator';
+import { Transform } from 'class-transformer';
+import { IsOptional, IsString } from 'class-validator';
+import { randomUUID } from 'node:crypto';
 
 /**
  * Create question.
@@ -8,5 +10,6 @@ export class CreatePipelineRequestDto {
     content: string;
 
     @IsString()
-    sessionId: string;
+    @IsOptional()
+    sessionId?: string;
 }
