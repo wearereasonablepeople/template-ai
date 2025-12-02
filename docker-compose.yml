@@ -1,0 +1,13 @@
+services:
+    app:
+        image: node:24
+        build: .
+        env_file: [ .env ]
+        ports: [ '3001:3001' ]
+        volumes:
+            - .:/usr/src/app
+            - /usr/src/app/node_modules
+        command: >
+            sh -c '
+            npm i && 
+            npm run start:dev'
