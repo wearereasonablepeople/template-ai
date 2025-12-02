@@ -4,7 +4,6 @@ import { PipelineService } from '@infrastructure/services/pipeline/pipeline.serv
 import { OpenaiService } from '@infrastructure/services/integrations/openai.service';
 import { Body, Controller, Post } from '@nestjs/common';
 import { app } from '@warp-org/container';
-import { randomUUID } from 'node:crypto';
 
 /**
  * Pipeline controller.
