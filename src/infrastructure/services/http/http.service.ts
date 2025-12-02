@@ -1,6 +1,7 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from '@api/app.module';
 import { ValidationPipe } from '@nestjs/common';
+import { ResponseEnvelopeInterceptor } from '@api/interceptors/response-envelope.interceptor';
 
 /**
  * Http service.
@@ -29,6 +30,8 @@ export class HttpService {
         );
 
         app.enableCors({ origin: true });
+
+        app.useGlobalInterceptors(new ResponseEnvelopeInterceptor());
 
         return app;
     }

@@ -23,14 +23,14 @@ export class PipelineService {
      *
      * @private
      */
-    private readonly queue: Array<() => void> = [];
+    private readonly queue: AwaitableFn<void>[] = [];
 
     /**
      * Push a request while respecting the global concurrency limit.
      *
      * @param request
      */
-    public async push<T>(request: AwaitableFn<T>): Promise<T> {
+    public async push<T>(request: AwaitableFn<T>) {
         await this.acquire();
 
         try {
@@ -61,6 +61,7 @@ export class PipelineService {
      */
     private release() {
         this.active--;
+
         const next = this.queue.shift();
 
         if (next) {
