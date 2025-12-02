@@ -1,5 +1,6 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { AwaitableFn } from '@shared/types';
+import { Logger } from '@nestjs/common';
 
 /**
  * Request session storage.
@@ -29,9 +30,7 @@ export class PipelineSessionService {
      * @param fn
      */
     public async isolate<T>(sessionId: string, fn: AwaitableFn<T>) {
-        this.storage.enterWith({ sessionId });
-
-        return fn();
+        return this.storage.run({ sessionId }, fn);
     }
 
     /**
@@ -41,6 +40,8 @@ export class PipelineSessionService {
         const store = this.storage.getStore();
 
         if (!store) {
+            Logger.warn('unexpected empty store');
+
             return null;
         }
 
