@@ -31,7 +31,7 @@
 		"@typescript-eslint/eslint-plugin": "^8.48.0",
 		"@typescript-eslint/parser": "^8.48.0",
 		"@warp-org/container": "^1.1.0",
-		"axios": "^1.13.2",
+		"axios": "^1.13.5",
 		"class-transformer": "^0.5.1",
 		"class-validator": "^0.14.3",
 		"dotenv": "^16.4.7",
