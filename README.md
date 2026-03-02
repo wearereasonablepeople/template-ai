@@ -112,3 +112,30 @@ Expected envelope shape:
 - Never commit real API credentials.
 - Rotate keys if accidentally exposed.
 - Prefer env injection through secret manager in production environments.
+
+## Development Workflow
+
+1. Branch from `main`.
+2. Run locally:
+
+```bash
+npm install
+npm run start:dev
+```
+
+3. Validate `/api/pipeline/request` behavior after changes.
+4. Execute checks before PR:
+
+```bash
+npm run build
+npm run lint
+npm run test
+```
+
+5. Keep extension guidance aligned with integration points.
+
+## Maintenance Guide
+
+- Preserve template simplicity and avoid product-specific coupling.
+- Version defaults intentionally (model, embedding, env keys).
+- Add migration notes for any breaking contract changes.
