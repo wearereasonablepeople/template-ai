@@ -1,51 +1,114 @@
-# template-ai
+# Template AI
 
-A default architecture approach to create consistent large language model interfaces.
+## Status
 
-## Getting Started
+- Lifecycle: `active`
+- Maintainer/Owner: `TBD`
+- Last reviewed: `TBD`
 
-Use `git clone` to have a local setup of this repository, or get it as `.zip` and unpack it.
+## Purpose and Context
 
-### Installation
+Base template for building NestJS LLM pipeline services with a consistent layering model and minimal operational dependencies.
 
-> [!IMPORTANT]
-> The application requires Node 24 or higher. It'll not start unless that is the case. You can use `nvm` for this:
-> ```sh
-> nvm install 24
-> nvm use 24
-> ```
+## Architecture
 
-Using `npm`
+- `src/api`: modules, routes, response interceptors
+- `src/infrastructure`: http/bootstrap, pipeline services, provider integrations
+- `src/domain`: contracts
+- `src/shared`: shared types
 
-```sh
+Route composition:
+- Router path: `/api/pipeline/request`
+- Controller method: `POST /api/pipeline/request`
+
+Execution model:
+1. Bootstrap provider integration.
+2. Enqueue request through `PipelineService`.
+3. Execute inside session isolation boundary.
+4. Return standardized envelope `{ statusCode, data }`.
+
+## Setup
+
+### Prerequisites
+
+- Node.js 22+
+- npm
+- Docker (optional)
+
+### Local run
+
+```bash
+cp .env.example .env
 npm install
+npm run start:dev
 ```
 
-Or using `yarn`
+### Docker run
 
-```sh
-yarn install
-```
-
-> [!NOTE]
-> Copy `.env.example` to `.env` and populate `PIPELINE_OPENAI_API_KEY`, `PIPELINE_OPENAI_API_MODEL`, and `PIPELINE_OPENAI_API_EMBEDDING`.
-
-Start the application:
-
-```sh
+```bash
 docker compose up --build
 ```
 
-## Usage
+Service URL: `http://localhost:3001`
 
-### Endpoint
+## Environment Variables
+
+| Variable | Required | Default | Example | Secret | Used by | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| `PORT` | Optional | `3001` | `3001` | No | HTTP service | Listen port |
+| `PIPELINE_OPENAI_API_KEY` | Yes | None | `sk-...` | Yes | OpenAI integration | Required secret |
+| `PIPELINE_OPENAI_API_MODEL` | Yes | `gpt-5.1` | `gpt-5.1` | No | OpenAI integration | Model id |
+| `PIPELINE_OPENAI_API_EMBEDDING` | Optional | `text-embedding-3-large` | `text-embedding-3-large` | No | OpenAI integration | Embedding model id |
+
+## Operations Runbook
+
+### Core commands
+
+```bash
+npm run build
+npm run lint
+npm run test
+npm run test:cov
+npm run test:e2e
+npm run pipeline:embed
+```
+
+### Common troubleshooting
+
+- Startup failures: verify `.env` exists and required vars are set.
+- Provider errors: validate key/model compatibility with selected provider account.
+
+## API/Integration Contract
+
+### Pipeline request
 
 `POST /api/pipeline/request`
 
-- `content` – required string prompt sent to the agent.
-- `sessionId` – optional string identifier; when omitted the server generates an id before isolating the request instead.
+```bash
+curl -X POST http://localhost:3001/api/pipeline/request \
+  -H "Content-Type: application/json" \
+  -d '{"content":"Summarize this note","sessionId":"optional-session-id"}'
+```
 
-### Response
+Expected envelope shape:
 
-- `statusCode` – status e.g. 200, 201 echoed back to the client
-- `data` – raw string produced by the agent.
+```json
+{
+  "statusCode": 200,
+  "data": {
+    "message": "..."
+  }
+}
+```
+
+## Extension/Customization Guidance
+
+- Replace/extend integration service under `src/infrastructure/services/integrations`.
+- Keep controller contract stable while evolving pipeline internals.
+- Add request auth, persistence, and observability for production variants.
+
+## Security Notes
+
+- Never commit real API credentials.
+- Rotate keys if accidentally exposed.
+- Prefer env injection through secret manager in production environments.
