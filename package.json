@@ -25,7 +25,7 @@
 		"@llamaindex/readers": "^3.1.21",
 		"@llamaindex/workflow": "^1.1.24",
 		"@nestjs/common": "^11.0.1",
-		"@nestjs/core": "^11.0.1",
+		"@nestjs/core": "^11.1.18",
 		"@nestjs/platform-express": "^11.0.1",
 		"@types/multer": "^2.0.0",
 		"@typescript-eslint/eslint-plugin": "^8.48.0",
